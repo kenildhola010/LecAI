@@ -96,20 +96,21 @@ flowchart TD
     C -->|GLOBAL| D[Global Retrieval Pipeline]
     D --> E[Retrieve pre-computed summary from SQLite]
     D --> F[Read entire raw transcript text from disk JSON]
-    E & F --> G[Format Prompt: Summary + Full Transcript + Query]
+    E --> G[Format Prompt: Summary + Full Transcript + Query]
+    F --> G
     G --> H[Query gemini-2.5-flash with Global Context]
     H --> I[Return synthesis response with general timestamps]
 
     C -->|LOCAL| J[Local RAG Pipeline]
     J --> K[Embed user query using SentenceTransformers]
     K --> L[Vector similarity search in ChromaDB filtered by lecture_id]
-    K --> L
     L --> M[Retrieve top_k context chunks with precise timestamps]
     M --> N[Format Prompt: Grounded Context Chunks + Citations Instructions]
     N --> O[Query gemini-2.5-flash with Local Context Constraints]
     O --> P[Return generated response with precise citation ranges]
 
-    I & P --> Q[Frontend receives response]
+    I --> Q[Frontend receives response]
+    P --> Q
     Q --> R[Regex Parser replaces [MM:SS - MM:SS] text with Interactive Citation Badges]
     R --> S[Clicking citation triggers seekTo start_seconds]
 ```
@@ -156,6 +157,20 @@ e:/LecAI/
 ---
 
 ## Getting Started
+
+### System Prerequisites & Models
+
+#### 1. System Dependencies (FFmpeg)
+The transcription service (`faster-whisper`) requires **FFmpeg** to decode and process audio files.
+* **Windows**: Download from [ffmpeg.org](https://ffmpeg.org/), extract, and add the `bin` directory to your user/system environment **PATH** variable.
+* **macOS**: Install via Homebrew: `brew install ffmpeg`
+* **Linux**: Install via your package manager, e.g., `sudo apt install ffmpeg`
+
+#### 2. AI Models Configuration
+The application utilizes the following models:
+* **Transcription Model (Local)**: Whisper **`base`** model (downloaded automatically on the first audio file upload, ~140 MB).
+* **Embeddings Model (Local)**: **`all-MiniLM-L6-v2`** from SentenceTransformers (downloaded automatically on first ingestion/query, ~90 MB).
+* **Reasoning Model (Cloud API)**: Google Gemini **`gemini-2.5-flash`** (requires a Gemini API key configured in your backend `.env` file).
 
 ### Backend Setup
 1. Navigate to the `ai` directory:
