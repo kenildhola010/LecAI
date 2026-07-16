@@ -1,0 +1,84 @@
+:root {
+  /* Color Palette */
+  --bg-main: hsl(220, 20%, 8%);
+  --bg-card: hsl(220, 20%, 12%);
+  --bg-card-hover: hsl(220, 20%, 16%);
+  
+  --text-primary: hsl(210, 20%, 98%);
+  --text-secondary: hsl(215, 15%, 75%);
+  --text-muted: hsl(215, 10%, 50%);
+  
+  --accent-cyan: hsl(190, 100%, 50%);
+  --accent-purple: hsl(270, 90%, 65%);
+  --accent-purple-glow: rgba(170, 59, 255, 0.15);
+  
+  --border-light: rgba(255, 255, 255, 0.08);
+  --border-focus: hsl(190, 100%, 50%);
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+  
+  /* Scrollbars */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+/* Scrollbar Customization for Chrome/Webkit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: var(--font-sans);
+  border: none;
+  background: none;
+}
+
+input:focus, textarea:focus, button:focus {
+  outline: none;
+}

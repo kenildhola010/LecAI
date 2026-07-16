@@ -1,0 +1,43 @@
+# Python Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+ai/venv/
+ai/.venv/
+
+# Python Cache and Compilations
+__pycache__/
+*/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Node.js / Vite build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database & Storage (Do not track local media/databases)
+ai/uploads/*
+!ai/uploads/.gitkeep
+ai/chroma_db/
+ai/data/*
+!ai/data/.gitkeep
+
+# Environment variables & API Keys
+.env
+*.env
+ai/.env
+
+# OS / Editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
