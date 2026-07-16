@@ -71,7 +71,7 @@ Once loaded, the frontend synchronizes user actions and audio timestamps:
 ```mermaid
 graph TD
     A[Audio Player Playback] -->|onTimeUpdate event| B(Update currentTime state)
-    B --> C{Find segment where start <= currentTime <= end}
+    B --> C{"Find segment where start <= currentTime <= end"}
     C -->|Segment Found| D[Set activeSegmentIndex state]
     C -->|No Match| E[Keep activeSegmentIndex unchanged]
     D -->|React Render| F[Highlight playing transcript block & auto-scroll]
@@ -111,7 +111,7 @@ flowchart TD
 
     I --> Q[Frontend receives response]
     P --> Q
-    Q --> R[Regex Parser replaces [MM:SS - MM:SS] text with Interactive Citation Badges]
+    Q --> R["Regex Parser replaces [MM:SS - MM:SS] text with Interactive Citation Badges"]
     R --> S[Clicking citation triggers seekTo start_seconds]
 ```
 
